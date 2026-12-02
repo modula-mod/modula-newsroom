@@ -1,0 +1,15 @@
+{
+  "$schema": "https://modula.digital/schemas/product-standard/1.0-rc/frontend.schema.json",
+  "productId": "digital.modula.newsroom",
+  "releaseVersion": "1.0.0",
+  "schemaVersion": "1.0.0",
+  "entryView": "home",
+  "views": [
+    {
+      "id": "home",
+      "route": "/module/digital.modula.newsroom",
+      "title": "Newsroom"
+    }
+  ],
+  "actions": []
+}

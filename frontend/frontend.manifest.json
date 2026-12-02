@@ -1,0 +1,1 @@
+{"$schema":"https://modula.digital/schemas/product-standard/1.0-rc/frontend.schema.json","actions":[],"entryView":"home","productId":"digital.modula.newsroom","releaseVersion":"1.0.0","schemaVersion":"1.0.0","views":[{"id":"home","route":"/module/digital.modula.newsroom","title":"Newsroom"}]}

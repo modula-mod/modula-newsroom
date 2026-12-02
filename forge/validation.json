@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "mp02-contract",
+      "name": "MP02 contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "module-standard",
+      "name": "Module Standard 2.1.0 + MPS 1.0 product contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "permission-scheme",
+      "name": "Permission scheme",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "size-limits",
+      "name": "Size limits (10 MiB generator binds; 50 MiB Distribution 03)",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "generated-module-tests",
+      "name": "Generated-module tests (parse, resolve, determinism)",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "signature-readiness",
+      "name": "Signature readiness (statement inputs well-formed; unsigned)",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "packageSha256": "7bd9a375a1f21367b6caa29c3a9a4704c19d4946cece289c108df1f1d5f83e3f"
+}

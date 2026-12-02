@@ -1,0 +1,227 @@
+{
+  "manifestVersion": 2,
+  "moduleId": "digital.modula.newsroom",
+  "name": "Newsroom",
+  "description": "The Modula mail editor as a module — compose announcements, release notes and the Morning Paper in the approved black-and-white design, delivered to installers as In-Mail threads and email.",
+  "version": "1.0.0",
+  "standardVersion": "2.1.0",
+  "sectionVersions": {
+    "identity": "2.0.0",
+    "lifecycle": "2.0.0",
+    "backend": "2.0.0",
+    "engines": "2.0.0",
+    "ai": "2.0.0",
+    "permissions": "2.0.0",
+    "settings": "2.0.0",
+    "routes": "2.0.0",
+    "views": "2.0.0",
+    "records": "2.0.0",
+    "actions": "2.0.0",
+    "functions": "2.0.0",
+    "jobs": "2.0.0",
+    "events": "2.0.0",
+    "notifications": "2.0.0",
+    "search": "2.0.0",
+    "exports": "2.0.0",
+    "imports": "2.0.0",
+    "synchronization": "2.0.0",
+    "dependencies": "2.0.0",
+    "optionalDependencies": "2.0.0",
+    "integrations": "2.0.0",
+    "billing": "2.0.0",
+    "telemetry": "2.0.0",
+    "diagnostics": "2.0.0",
+    "accessibility": "2.0.0",
+    "localization": "2.0.0",
+    "appearance": "2.0.0",
+    "onboarding": "2.0.0",
+    "migrations": "2.0.0",
+    "capabilities": "2.0.0",
+    "services": "2.0.0",
+    "apis": "2.0.0",
+    "hooks": "2.0.0",
+    "metrics": "2.0.0",
+    "storage": "2.0.0",
+    "widgets": "2.0.0",
+    "navigation": "2.0.0",
+    "ui": "2.0.0",
+    "automation": "2.0.0",
+    "offline": "2.0.0",
+    "realtime": "2.0.0",
+    "versioning": "2.0.0",
+    "compatibilityMatrix": "2.0.0",
+    "marketplace": "2.0.0"
+  },
+  "publisher": {
+    "publisherId": "modula",
+    "displayName": "Modula",
+    "website": "https://modula.digital"
+  },
+  "source": {
+    "provider": "github",
+    "repository": "modula-mod/modula-latest",
+    "commit": "09eafbc14f7fda8143e6e38eca01ba3a16f76b24",
+    "manifestPath": "module.manifest.json",
+    "releaseTag": "digital.modula.newsroom-v1.0.0",
+    "releaseAssetName": "digital.modula.newsroom-1.0.0.tgz"
+  },
+  "license": {
+    "status": "firstParty",
+    "evidenceIds": [
+      "forge-generated-first-party"
+    ]
+  },
+  "trust": {
+    "requestedLevel": "firstParty"
+  },
+  "compatibility": {
+    "minimumGreenfieldVersion": "0.1.0",
+    "minimumModulaHostVersion": "0.1.0",
+    "protocolVersions": [
+      "greenfield.v1"
+    ],
+    "platforms": [
+      "server",
+      "web",
+      "ios",
+      "android"
+    ]
+  },
+  "permissions": [
+    {
+      "permission": "records:module.digital.modula.newsroom.editions:read",
+      "reason": "Newsroom reads its own edition drafts.",
+      "risk": "low"
+    },
+    {
+      "permission": "records:module.digital.modula.newsroom.editions:write",
+      "reason": "Newsroom saves edition drafts.",
+      "risk": "medium"
+    }
+  ],
+  "dependencies": [],
+  "contributions": {
+    "routes": [
+      {
+        "id": "digital.modula.newsroom.route.home",
+        "title": "Newsroom",
+        "path": "/module/digital.modula.newsroom",
+        "routeKind": "module"
+      }
+    ],
+    "schemas": [
+      {
+        "id": "digital.modula.newsroom.schema.editions",
+        "title": "Editions",
+        "schemaRef": "digital.modula.newsroom.schema.editions",
+        "collection": "editions",
+        "defaultVisibility": "private"
+      }
+    ],
+    "functions": [
+      {
+        "id": "digital.modula.newsroom.function.compose-edition",
+        "title": "Compose edition",
+        "functionId": "compose-edition",
+        "version": "1.0.0",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "requiredCapabilities": [],
+        "executionMode": "server",
+        "mutating": true,
+        "executionRequired": true
+      },
+      {
+        "id": "digital.modula.newsroom.function.preview-edition",
+        "title": "Preview edition",
+        "functionId": "preview-edition",
+        "version": "1.0.0",
+        "inputSchema": {
+          "type": "object"
+        },
+        "outputSchema": {
+          "type": "object"
+        },
+        "requiredCapabilities": [],
+        "executionMode": "server",
+        "mutating": false,
+        "executionRequired": true
+      }
+    ]
+  },
+  "dependencyGraph": {
+    "version": "2.0.0",
+    "requires": [],
+    "optional": [],
+    "recommended": [],
+    "conflicts": [],
+    "replaces": [],
+    "provides": []
+  },
+  "capabilityDiscovery": {
+    "version": "2.0.0"
+  },
+  "serviceRegistry": {
+    "version": "2.0.0",
+    "items": []
+  },
+  "apiRegistry": {
+    "version": "2.0.0",
+    "items": []
+  },
+  "hookRegistry": {
+    "version": "2.0.0",
+    "items": []
+  },
+  "permissionModel": {
+    "version": "2.0.0",
+    "categories": {}
+  },
+  "jobRegistry": {
+    "version": "2.0.0",
+    "items": []
+  },
+  "storageModel": {
+    "version": "2.0.0",
+    "items": []
+  },
+  "widgetRegistry": {
+    "version": "2.0.0",
+    "items": []
+  },
+  "navigationRegistry": {
+    "version": "2.0.0",
+    "items": []
+  },
+  "uiContributions": {
+    "version": "2.0.0",
+    "items": []
+  },
+  "eventBus": {
+    "version": "2.0.0",
+    "items": []
+  },
+  "extensionProduct": {
+    "version": "1.0.0",
+    "kind": "module",
+    "targets": [],
+    "extensionPoints": [],
+    "contributions": [],
+    "retention": {
+      "defaultMode": "KEEP_DATA",
+      "supportsUserChoice": true
+    },
+    "graphPolicy": {
+      "maxDepth": 16,
+      "maxNodes": 256
+    }
+  },
+  "integrity": {
+    "manifestSha256": "ea44948cc3b0dc5bcaa7d4e0a0d9cf3dbb291f43bbf0c715c5117bf7fa709ac2",
+    "releaseSha256": "7bd9a375a1f21367b6caa29c3a9a4704c19d4946cece289c108df1f1d5f83e3f"
+  }
+}

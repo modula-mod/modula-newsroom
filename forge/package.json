@@ -1,0 +1,11 @@
+{
+  "name": "@modula-mod/newsroom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Modula mail editor as a module — compose announcements, release notes and the Morning Paper in the approved black-and-white design, delivered to installers as In-Mail threads and email.",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "modula": {
+    "manifest": "./module.manifest.json"
+  }
+}

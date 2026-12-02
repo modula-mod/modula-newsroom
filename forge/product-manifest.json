@@ -1,0 +1,88 @@
+{
+  "$schema": "https://modula.digital/schemas/product-standard/1.0-rc/product.schema.json",
+  "schema": "modula.product.1.0",
+  "productStandard": "1.0-RC",
+  "identity": {
+    "id": "digital.modula.newsroom",
+    "kind": "module",
+    "version": "1.0.0",
+    "displayName": {
+      "default": "Newsroom"
+    },
+    "slug": "newsroom",
+    "description": "The Modula mail editor as a module — compose announcements, release notes and the Morning Paper in the approved black-and-white design, delivered to installers as In-Mail threads and email."
+  },
+  "publisher": {
+    "id": "modula",
+    "displayName": "Modula",
+    "website": "https://modula.digital"
+  },
+  "source": {
+    "provider": "github",
+    "repository": "modula-mod/modula-latest",
+    "commit": "09eafbc14f7fda8143e6e38eca01ba3a16f76b24",
+    "manifestPath": "modula.product.json"
+  },
+  "licence": {
+    "spdx": "MIT",
+    "evidence": [
+      "LICENSE"
+    ],
+    "declaredByPublisher": true
+  },
+  "release": {
+    "channel": "development",
+    "builder": "forge-codegen",
+    "provenance": {
+      "frontendSha256": "0ad8a939fbfd0fdcd14ef3991f8bd45d031a0f9a63fdba8502efb3cb9c1ff7fe"
+    }
+  },
+  "security": {
+    "baseline": "mps-1.0",
+    "rawUserBearerForwarding": "forbidden",
+    "crossProductDatabaseAccess": "forbidden",
+    "arbitraryRemoteCode": "forbidden-by-default"
+  },
+  "compatibility": {
+    "productStandard": "^1.0.0-rc",
+    "greenfieldProtocol": "greenfield.v1",
+    "host": ">=1.0.0",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ]
+  },
+  "frontend": {
+    "mode": "declarative",
+    "artifact": {
+      "path": "frontend/frontend.manifest.json",
+      "mediaType": "application/vnd.modula.frontend+json",
+      "sha256": "0ad8a939fbfd0fdcd14ef3991f8bd45d031a0f9a63fdba8502efb3cb9c1ff7fe",
+      "schemaVersion": "1.0.0",
+      "entryView": "home"
+    }
+  },
+  "permissions": [
+    {
+      "id": "records:module.digital.modula.newsroom.editions:read",
+      "reason": "Newsroom reads its own edition drafts.",
+      "category": "records",
+      "required": true,
+      "risk": "low"
+    },
+    {
+      "id": "records:module.digital.modula.newsroom.editions:write",
+      "reason": "Newsroom saves edition drafts.",
+      "category": "records",
+      "required": true,
+      "risk": "medium"
+    }
+  ],
+  "capabilities": {
+    "provides": [],
+    "requires": [],
+    "requests": [],
+    "providerRoles": []
+  }
+}

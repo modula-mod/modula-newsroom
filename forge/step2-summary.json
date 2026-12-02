@@ -1,0 +1,69 @@
+{
+  "worktreeHead": "732d9a75",
+  "moduleId": "digital.modula.newsroom",
+  "templatePin": "v2:09eafbc14f7fda8143e6e38eca01ba3a16f76b24",
+  "templateSourceCommit": "09eafbc14f7fda8143e6e38eca01ba3a16f76b24",
+  "expectedPin": "v2:09eafbc14f7fda8143e6e38eca01ba3a16f76b24",
+  "expectedCommit": "09eafbc14f7fda8143e6e38eca01ba3a16f76b24",
+  "pinMatches": true,
+  "packageSha256": "7bd9a375a1f21367b6caa29c3a9a4704c19d4946cece289c108df1f1d5f83e3f",
+  "packageBytes": 6364,
+  "packageSha256SecondGeneration": "7bd9a375a1f21367b6caa29c3a9a4704c19d4946cece289c108df1f1d5f83e3f",
+  "deterministic": true,
+  "productManifestSha256": "67e3bf7b9ae1c4e6c05b11c0c35c127fb5af7659ff39857bf29bcfda495c3d85",
+  "frontendSha256": "0ad8a939fbfd0fdcd14ef3991f8bd45d031a0f9a63fdba8502efb3cb9c1ff7fe",
+  "manifestSha256": "ea44948cc3b0dc5bcaa7d4e0a0d9cf3dbb291f43bbf0c715c5117bf7fa709ac2",
+  "manifestReleaseSha256": "7bd9a375a1f21367b6caa29c3a9a4704c19d4946cece289c108df1f1d5f83e3f",
+  "manifestStandardVersion": "2.1.0",
+  "manifestVersion": 2,
+  "validationPassed": true,
+  "validationChecks": [
+    {
+      "id": "mp02-contract",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "module-standard",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "permission-scheme",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "size-limits",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "generated-module-tests",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": "signature-readiness",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "contributionGroups": [
+    "functions",
+    "routes",
+    "schemas"
+  ],
+  "hasNewsroomContribution": false,
+  "unknownFieldRefusal": "FORGE_UNGENERATABLE: Unknown draft field: newsroom",
+  "sourceRepositoryInManifest": "modula-mod/modula-latest",
+  "packageName": "@modula-mod/newsroom",
+  "frontendEntryView": "home",
+  "frontendViews": [
+    {
+      "id": "home",
+      "route": "/module/digital.modula.newsroom",
+      "title": "Newsroom"
+    }
+  ]
+}
