@@ -1,0 +1,14 @@
+name: verify
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  newsroom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      # Dependency-free: frontend artifact, accessibility baseline and
+      # cross-file 1.0.2 consistency. 1.0.1 is poisoned and never re-cut;
+      # this workflow publishes nothing.
+      - run: npm test
