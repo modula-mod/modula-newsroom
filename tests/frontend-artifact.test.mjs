@@ -122,7 +122,7 @@ test('actions: supported families, route and record wiring', () => {
     assert.ok(ACTIONS.has(action.family), `action ${action.id} family ${action.family}`)
     assert.equal(typeof action.label, 'string')
     if (action.family === 'route.open') assert.ok(routePaths.has(action.route), `action ${action.id} opens undeclared route ${action.route}`)
-    if (action.family.startsWith('record.')) assert.ok(typeof action.recordType === 'string' && action.recordType.length > 0, `action ${action.id} needs a recordType`)
+    if (action.family.startsWith('record.')) assert.match(action.recordType ?? '', /^[a-z][a-z0-9-]{0,63}$/, `action ${action.id} recordType must be a host collection name (native ProductUIDocument.isValidRecordType), not a schema id`)
     if (action.family === 'record.purge') assert.equal(action.confirm, true, 'record.purge requires confirm')
   }
 })
