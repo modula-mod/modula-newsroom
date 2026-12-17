@@ -1,6 +1,6 @@
 # Newsroom
 
-Newsroom is the Modula mail editor as a module — compose announcements, release
+Newsroom is the modula mail editor as a module — compose announcements, release
 notes and the Morning Paper in the approved black-and-white design, delivered to
 installers as In-Mail threads and email.
 
@@ -10,7 +10,7 @@ Canonical source repository for `digital.modula.newsroom`.
 
 - product: Newsroom
 - module ID: `digital.modula.newsroom`
-- publisher: Modula
+- publisher: modula
 - slug: `newsroom`
 - module version: `1.0.2`
 - product standard: MPS 1.0 (`modula.product.json` is canonical)
@@ -151,3 +151,18 @@ This writes `modula-newsroom-1.0.2.tgz` and
 verifies every stored digest first — a checksum mismatch is a hard
 failure. Creating the GitHub release, the registry sync, signing and
 publishing are separate governed steps; the script does none of them.
+
+## Gates still owed (2026-12-17 review)
+
+- **Version confirmation first.** This branch changes 1.0.2 bytes (the
+  `editions` record-type fix, lowercase modula text, recomputed digests).
+  Before any merge the owner must confirm 1.0.2 was never synced to the
+  registry; if it was, this must become 1.0.3 instead. The registry was
+  not touched for this fix.
+- **Send needs a function executor.** `send-edition` is a
+  `function.invoke` action and will error in a host with no function
+  executor; nothing here fakes delivery.
+- **MPS missing presentation** remains as stated in the PR.
+- **Declarative frontend.** Contributions are React Native by Andrei's
+  2026-12-15 ruling; converting Newsroom is its own piece of work after
+  the version question, not a silent change inside this fix.

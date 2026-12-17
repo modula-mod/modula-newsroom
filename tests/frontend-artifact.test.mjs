@@ -122,7 +122,7 @@ test('actions: supported families, route and record wiring', () => {
     assert.ok(ACTIONS.has(action.family), `action ${action.id} family ${action.family}`)
     assert.equal(typeof action.label, 'string')
     if (action.family === 'route.open') assert.ok(routePaths.has(action.route), `action ${action.id} opens undeclared route ${action.route}`)
-    if (action.family.startsWith('record.')) assert.ok(typeof action.recordType === 'string' && action.recordType.length > 0, `action ${action.id} needs a recordType`)
+    if (action.family.startsWith('record.')) assert.match(action.recordType ?? '', /^[a-z][a-z0-9-]{0,63}$/, `action ${action.id} recordType must be a host collection name (native ProductUIDocument.isValidRecordType), not a schema id`)
     if (action.family === 'record.purge') assert.equal(action.confirm, true, 'record.purge requires confirm')
   }
 })
@@ -168,4 +168,43 @@ test('1.0.2 surface: the composer is real, not the 1.0.x scaffold', () => {
   assert.ok(routePaths.has('/module/newsroom/compose'))
   assert.ok(routePaths.has('/module/newsroom/editions/:editionId'))
   assert.ok(routePaths.has('/module/newsroom/preview/:editionId'))
+})
+
+test('every recordType anywhere is the host collection name, bindings included', () => {
+  // The schema-id bug lived in view bindings as well as record actions, so
+  // pin both by name and then sweep the whole artifact: no recordType may
+  // ever be anything but the editions collection the host accepts.
+  const hostCollection = /^[a-z][a-z0-9-]{0,63}$/
+  let bindings = 0
+  for (const view of views) {
+    for (const binding of view.bindings ?? []) {
+      if (binding.recordType === undefined) continue
+      bindings++
+      assert.match(binding.recordType, hostCollection,
+        `view ${view.id} binding ${binding.id} recordType must be a host collection name, not a schema id`)
+      assert.equal(binding.recordType, 'editions', `view ${view.id} binding ${binding.id}`)
+    }
+  }
+  assert.ok(bindings > 0, 'at least one view binding carries a recordType to pin')
+  const found = []
+  const walk = (value, path) => {
+    if (Array.isArray(value)) return value.forEach((child, i) => walk(child, `${path}/${i}`))
+    if (!value || typeof value !== 'object') return
+    for (const [key, child] of Object.entries(value)) {
+      if (key === 'recordType') found.push([`${path}/${key}`, child])
+      walk(child, `${path}/${key}`)
+    }
+  }
+  walk(artifact, '')
+  assert.ok(found.length >= bindings, 'recordType values exist to check')
+  for (const [path, value] of found) {
+    assert.match(value, hostCollection, path)
+    assert.equal(value, 'editions', path)
+  }
+})
+
+test('brand is lowercase modula in the package text', () => {
+  for (const rel of ['package.json', 'module.manifest.json', 'modula.product.json', 'frontend/frontend.manifest.json']) {
+    assert.doesNotMatch(readFileSync(join(root, rel), 'utf8'), /(?<![A-Za-z0-9_-])Modula(?![A-Za-z0-9_-])/, rel)
+  }
 })
